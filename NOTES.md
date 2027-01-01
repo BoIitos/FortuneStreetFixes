@@ -87,6 +87,7 @@ See the comments in each script. All run with plain Python unless noted.
 - `tools/brlyt.py <file>`: dumps the panes of a layout.
 - `tools/pycsmm.py`: stub of the CSMM Python module for running mods outside CSMM.
 - `tools/heapdump.py <dump dir> [suffix] [suffix B]`: free memory, largest free blocks and usage by tag of the task heap and the MEM1 heap in Dolphin dumps (`mem1<suffix>.raw`, `mem2<suffix>.raw`); with two suffixes it compares two dumps.
+- `tools/test_dir_place.py <main.dol>`: unicorn test of `BranchDirections` (`GetDirPlace` with random branches, original against patched). It replaces `SinCos`, `PSMTXInverse` and `PSMTXMultVec` in Python, because unicorn has no paired singles. The same approach runs game code on a Dolphin dump: map `mem1.raw` at 0x80000000 and `mem2.raw` at 0x90000000, set r2 = 0x80820FA0, r13 = 0x8081CC80 and MSR.FP. After patching code in unicorn, call `ctl_remove_cache`.
 - `tools/test_font_leak.py`, `tools/test_number_limit.py`: unicorn tests of the routines of `LayoutFontLeak` and `AiNumberInput` (`pip install unicorn`).
 
 Python pitfalls on Windows: paths with non-ASCII characters may fail as arguments under Git Bash, so copy such files first or use PowerShell. Remove `__pycache__` after running mods from a modpack directory.
