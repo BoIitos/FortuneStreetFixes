@@ -7,3 +7,4 @@
 +LoopingSphere
 +MiniMapScale
 +DiagonalInput
++VacantPlotCount
