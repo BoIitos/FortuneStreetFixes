@@ -11,7 +11,7 @@ import os, sys, shutil, struct, tempfile, importlib
 
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [here, os.path.join(os.path.dirname(here), 'mod')]
-MODS = ('Board128Squares', 'AiPathing', 'AiNumberInput', 'EightShopDistricts', 'LayoutFontLeak', 'BranchDirections', 'LoopingSphere')
+MODS = ('Board128Squares', 'AiPathing', 'AiNumberInput', 'EightShopDistricts', 'LayoutFontLeak', 'BranchDirections', 'LoopingSphere', 'MiniMapScale')
 FREE_SPACE = 0x80390000
 
 # (first Boom Street address, last Boom Street address, delta), see GameInstance in CSMM (lib/gameinstance.cpp)
@@ -85,7 +85,7 @@ def main():
     dol = DolFile(path)
     mapper = Mapper(dol, VERSIONS[version])
     std = mapper.boomStreetToStandard
-    board, ai, number, shops, fonts, dirs, sphere = (importlib.import_module(name) for name in MODS)
+    board, ai, number, shops, fonts, dirs, sphere, minimap = (importlib.import_module(name) for name in MODS)
 
     groups = {
         'Board128Squares': board.PATCHES + board.quick_save_patches(std(board.G_BOARD)),
@@ -93,7 +93,7 @@ def main():
         'EightShopDistricts': shops.area_ui_patches(0, std(shops.AREA_UI_NAMES)),
         'BranchDirections': dirs.PATCHES,
         'LoopingSphere': sphere.PATCHES,
-        'hooks': [(addr, orig, None) for mod in (board, ai, number, shops, fonts, sphere) for addr, orig, _, _ in mod.HOOKS],
+        'hooks': [(addr, orig, None) for mod in (board, ai, number, shops, fonts, sphere, minimap) for addr, orig, _, _ in mod.HOOKS],
     }
     for name, entries in groups.items():
         wrong = [(addr, orig, dol.word(std(addr))) for addr, orig, _ in entries if dol.word(std(addr)) != orig]
@@ -116,7 +116,7 @@ def main():
         os.mkdir(os.path.join(root, 'sys'))
         shutil.copy(path, os.path.join(root, 'sys', 'main.dol'))
         game = Game(mapper)
-        for mod in (board, ai, number, shops, fonts, dirs, sphere):
+        for mod in (board, ai, number, shops, fonts, dirs, sphere, minimap):
             print(mod.__name__)
             mod.mod.saveFiles(root, game, [])
     print('all mods completed')

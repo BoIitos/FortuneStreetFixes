@@ -81,6 +81,8 @@ Looping (GameManager+0x41C, from the board file header at 0x2A; CSMM: 0 None, 1 
 - A hang with PC in `SelectThread` means all threads wait; the main thread then usually sits in `VIWaitForRetrace` (frame loop) and the game logic is stuck in a state. List the threads from the active thread queue at 0x800000DC (`OSThread`: context SRR0 at +0x198, LR at +0x84, r1 at +0x4, state at +0x2C8, next active thread at +0x2FC) and walk the stack.
 - `GameTile::exec` turns base and animated rotation into Euler angles at +0xB4 (Atan2), which `GetTileDir` uses.
 
+Mini map: `Game::MiniMapMap` (+0x50 DrawPane: +0xD8 small size, +0xDC grid in pixels (also the drawn chip size), +0xE0 drawn size of the larger chips, +0xE4..+0xF0 chip sizes in texels of the chip texture (DrawSelf picks the chip from them; scaling them breaks the chips), +0xF4/+0xF8 board size in squares, +0xFC/+0x100 board size in pixels). `Refresh` stores the board's squares at +0x30 (6 bytes each) and sets the sizes; `DrawPane::DrawSelf` and `MiniMapUI::GetTilePos` read them.
+
 ## Debugging in Dolphin
 
 - Crash reports give `PC`. Find the function with a search for the address in `build/ST7P01/asm`, then the callers.
@@ -103,6 +105,7 @@ See the comments in each script. All run with plain Python unless noted.
 - `tools/test_balloon_sphere.py <main.dol>`: unicorn test of `Game::Balloon::procMove` in mode 1 (warp balloon on the Earth board's sphere) and mode 2; emulates `psq_l`, `psq_st`, `ps_add`, `ps_sub`, `ps_muls0` and replaces `PSVECMag`, `PSMTXIdentity`, `Atan2FIdx`, `MTX34RotXYZFIdx` in Python. The model's `SetPos`/`SetRot` (vtable +0x20/+0x28) are stubs that record the values.
 - `Util::CalcTilePostureOnCylinder` (balloon in both looping modes, overview camera) has N = 16 built in (angle π z / 80) and ignores `horizontalPadding`: on a mode 2 board with other values the balloon would not follow the squares either. Not changed.
 - `tools/test_looping_sphere.py <main.dol>`: unicorn test of `CalcTilePos` in mode 1. It emulates the paired-single instructions of that function (`psq_l`, `psq_st`, `ps_muls0`) in a code hook.
+- `tools/test_minimap_scale.py <main.dol>`: unicorn test of the `MiniMapScale` routine (grid, chip sizes, int-to-float helper at 0x40(r1) left intact).
 - `tools/test_dir_place.py <main.dol>`: unicorn test of `BranchDirections` (`GetDirPlace` with random branches, original against patched). It replaces `SinCos`, `PSMTXInverse` and `PSMTXMultVec` in Python, because unicorn has no paired singles. The same approach runs game code on a Dolphin dump: map `mem1.raw` at 0x80000000 and `mem2.raw` at 0x90000000, set r2 = 0x80820FA0, r13 = 0x8081CC80 and MSR.FP. After patching code in unicorn, call `ctl_remove_cache`.
 - `tools/test_font_leak.py`, `tools/test_number_limit.py`: unicorn tests of the routines of `LayoutFontLeak` and `AiNumberInput` (`pip install unicorn`).
 
