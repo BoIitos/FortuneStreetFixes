@@ -6,3 +6,4 @@
 +BranchDirections
 +LoopingSphere
 +MiniMapScale
++DiagonalInput
