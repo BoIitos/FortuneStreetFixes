@@ -6,7 +6,7 @@ Developed and tested with the PAL version Boom Street (ST7P01). All addresses go
 
 ## Usage
 
-You can either use FortuneStreetFixes.zip as an additional modpack in CSMM or use Samples.zip as the primary modpack. Samples.zip currently includes the modpack and three sample boards.
+You can either use FortuneStreetFixes.zip as an additional modpack in CSMM or use Samples.zip as the primary modpack. Samples.zip currently includes the modpack and six sample boards (Borg, Diagonals, Earth, FeelFree, QuadTowers, Satellite).
 To build the modpack yourself, clone the repository and run make.bat. This will create the ZIP archives in the output folder.
 The fixes are split into eleven independent mods; remove a line from `modlist.txt` to leave one out.
 

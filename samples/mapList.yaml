@@ -2,11 +2,11 @@ backgrounds: backgrounds.yml
 0:
   0:
     Borg.zip:
+    Diagonals.zip:
+    Earth.zip:
     FeelFree.zip:
     QuadTowers.zip:
-    placeholder.zip:
-    placeholder.zip:
-    placeholder.zip:
+    Satellite.zip:
   1:
     placeholder.zip:
     placeholder.zip:
@@ -25,11 +25,11 @@ backgrounds: backgrounds.yml
 1:
   0:
     Borg.zip:
+    Diagonals.zip:
+    Earth.zip:
     FeelFree.zip:
     QuadTowers.zip:
-    placeholder.zip:
-    placeholder.zip:
-    placeholder.zip:
+    Satellite.zip:
   1:
     placeholder.zip:
     placeholder.zip:

@@ -1,0 +1,321 @@
+Root:
+  __Type: Root
+  Resource:
+    __Type: Resource
+  SetupFlag:
+    __Type: SetupFlag
+    UseShadow: 1
+    UseMirror: 0
+    UseBloom: 0
+    UseDof: 0
+    UseDof2: 1
+    UseBoolean: 0
+  FogSetting:
+    __Type: FogSetting
+    FogType: 0
+    ZStart: 500.000000
+    ZEnd: 3500.000000
+    Color:
+      __Type: Color
+      R: 0
+      G: 0
+      B: 0
+  BloomSetting:
+    __Type: BloomSetting
+    ProcType: 1
+    Border: 250
+    AddShift: 2
+    SoftShiftX: 6.45
+    SoftShiftY: 6.40
+    Color:
+      __Type: RGBA
+      R: 0
+      G: 0
+      B: 0
+      A: 0
+    SoftKN: 4
+  Dof2Setting:
+    __Type: Dof2Setting
+    Fnum: 2.8
+    FocalLength: 37
+    S: 0.033
+    Blend: 1
+    FrontBlurMax: 0.000000
+    Front: 6
+    BackBlurMax: 0.000000
+    Back: 6
+  LightSetting:
+    __Type: LightSetting
+    Light:
+      __Type: Light2
+      LightNum: 0
+      Enable: 1
+      IsSpecular: 0
+      Color:
+        __Type: Color
+        R: 255
+        G: 255
+        B: 255
+      Dir:
+        __Type: Vector
+        X: -0.55
+        Y: -0.8
+        Z: 0.15
+    Light:
+      __Type: Light2
+      LightNum: 1
+      Enable: 1
+      IsSpecular: 1
+      Color:
+        __Type: Color
+        R: 200
+        G: 200
+        B: 200
+      Dir:
+        __Type: Vector
+        X: -0.55
+        Y: -0.8
+        Z: -0.1
+    Light:
+      __Type: Light2
+      LightNum: 2
+      Enable: 1
+      IsSpecular: 0
+      Color:
+        __Type: Color
+        R: 180
+        G: 223
+        B: 255
+      Dir:
+        __Type: Vector
+        X: 0.276196
+        Y: 0.84027
+        Z: 0.466542
+    Light:
+      __Type: Light2
+      LightNum: 3
+      Enable: 1
+      IsSpecular: 0
+      Color:
+        __Type: Color
+        R: 255
+        G: 213
+        B: 210
+      Dir:
+        __Type: Vector
+        X: -0.923874
+        Y: 0.109805
+        Z: 0.366605
+    Light:
+      __Type: Light2
+      LightNum: 4
+      Enable: 1
+      IsSpecular: 0
+      Color:
+        __Type: Color
+        R: 240
+        G: 248
+        B: 250
+      Dir:
+        __Type: Vector
+        X: 0.028825
+        Y: -0.998473
+        Z: -0.04712
+    Light:
+      __Type: Light2
+      LightNum: 5
+      Enable: 1
+      IsSpecular: 1
+      Color:
+        __Type: Color
+        R: 203
+        G: 210
+        B: 230
+      Dir:
+        __Type: Vector
+        X: 0.020281
+        Y: -0.76053
+        Z: -0.648999
+    Light:
+      __Type: Light2
+      LightNum: 6
+      Enable: 1
+      IsSpecular: 0
+      Color:
+        __Type: Color
+        R: 210
+        G: 210
+        B: 210
+      Dir:
+        __Type: Vector
+        X: 0.425096
+        Y: 0.703399
+        Z: 0.569669
+    Light:
+      __Type: Light2
+      LightNum: 7
+      Enable: 1
+      IsSpecular: 0
+      Color:
+        __Type: Color
+        R: 210
+        G: 190
+        B: 200
+      Dir:
+        __Type: Vector
+        X: -0.375336
+        Y: 0.797521
+        Z: -0.472316
+    AmbLight:
+      __Type: AmbLight2
+      LightNum: 0
+      Color:
+        __Type: Color
+        R: 235
+        G: 245
+        B: 255
+    AmbLight:
+      __Type: AmbLight2
+      LightNum: 1
+      Color:
+        __Type: Color
+        R: 140
+        G: 140
+        B: 140
+  TLItemRoot:
+    __Type: TLItemRoot
+    PlayType: AUTO
+    StartTime: 0.0
+    EndTime: 30.0
+    LoopType: ENDLESS
+    TLMover:
+      __Type: TLMover
+      StartTime: 0.0
+      EndTime: 30.0
+      LoopType: ENDLESS
+      Trans:
+        __Type: Vector
+        X: 0.000000
+        Y: 0.000000
+        Z: 0.000000
+      Rot:
+        __Type: Vector
+        X: 0.000000
+        Y: 0.000000
+        Z: 0.000000
+      Scale:
+        __Type: Vector
+        X: 1.000000
+        Y: 1.000000
+        Z: 1.000000
+    bigglobe_sky.rmdl:
+      __Type: TLModel
+      StartTime: 0.0
+      EndTime: 30.0
+      Filename: bigglobe_sky.rmdl
+      EntryDraw: 1
+      EntryShadow: 0
+      EntryMirror: 0
+      EntryBooleanSrc: 0
+      EntryBooleanDst: 0
+      EntryAlphaObj: 0
+      Priority: 0
+      BufferOption: 0
+      TLMover:
+        __Type: TLMover
+        StartTime: 0.0
+        EndTime: 30.0
+        LoopType: ENDLESS
+        Trans:
+          __Type: Vector
+          X: 0.000000
+          Y: 0.000000
+          Z: 0.000000
+        Rot:
+          __Type: Vector
+          X: 0.000000
+          Y: 0.000000
+          Z: 0.000000
+        Scale:
+          __Type: Vector
+          X: 800.000000
+          Y: 800.000000
+          Z: 800.000000
+    bigglobe_earth.rmdl:
+      __Type: TLModel
+      StartTime: 0.0
+      EndTime: 30.0
+      Filename: bigglobe_earth.rmdl
+      EntryDraw: 1
+      EntryShadow: 0
+      EntryMirror: 0
+      EntryBooleanSrc: 0
+      EntryBooleanDst: 0
+      EntryAlphaObj: 0
+      Priority: 0
+      BufferOption: 0
+      TLMover:
+        __Type: TLMover
+        StartTime: 0.0
+        EndTime: 30.0
+        LoopType: ENDLESS
+        Trans:
+          __Type: Vector
+          X: 0.000000
+          Y: 0.000000
+          Z: 0.000000
+        Rot:
+          __Type: Vector
+          X: 0.000000
+          Y: 0.000000
+          Z: 0.000000
+        Scale:
+          __Type: Vector
+          X: 53.000000
+          Y: 53.000000
+          Z: 53.000000
+    bigglobe_moon.rmdl:
+      __Type: TLModel
+      StartTime: 0.0
+      EndTime: 30.0
+      Filename: bigglobe_moon.rmdl
+      EntryDraw: 1
+      EntryShadow: 0
+      EntryMirror: 0
+      EntryBooleanSrc: 0
+      EntryBooleanDst: 0
+      EntryAlphaObj: 0
+      Priority: 0
+      BufferOption: 0
+      TLMover:
+        __Type: TLMover
+        StartTime: 0.0
+        EndTime: 30.0
+        LoopType: ENDLESS
+        Trans:
+          __Type: Vector
+          X: 267.107555
+          Y: -467.146753
+          Z: 294.843051
+        Rot:
+          __Type: Vector
+          X: 0.000000
+          Y: 0.000000
+          Z: 0.000000
+        Scale:
+          __Type: Vector
+          X: 35.000000
+          Y: 35.000000
+          Z: 35.000000
+  V_INTRO1:
+    __Type: TLItemRoot
+    PlayType: STOP
+    StartTime: 0.0
+    EndTime: 30.0
+    LoopType: ENDLESS
+    bigglobe_cam_intro01.rsca:
+      __Type: TLCameraAnim
+      StartTime: 0.0
+      EndTime: 30.0
+      LoopType: ENDLESS
+      Filename: bigglobe_cam_intro01.rsca
