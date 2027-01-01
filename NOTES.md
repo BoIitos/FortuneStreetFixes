@@ -17,7 +17,7 @@ Expected next to each other, paths differ per machine:
 - `boom-street-decomp`: decompilation project for PAL ST7P01. Game code is not decompiled, but the disassembly in `build/ST7P01/asm` and the symbols in `config/ST7P01/symbols.txt` are the main reference. Build it to get `build/`; it needs the game image in `orig/`.
 - `csmm`: CSMM source (csmm-qt). Useful files: `lib/gameinstance.cpp` (address tables), `lib/mods/modloader.cpp`, `lib/importexportutils.cpp`, `lib/configuration.cpp`.
 - CSMM 7.4.0 install with `csmmpython` and `wit`.
-- Test modpack with the maps `glitch86`-`glitch88`, `large`, `max_paths` and `Borg`. `max_paths` has 128 squares and theme DragonQuest.
+- Test modpack with the maps `glitch86`-`glitch88`, `large`, `max_paths` and `Borg`. `max_paths` has 128 squares and theme DragonQuest (today `FeelFree` in `samples/`).
 - A patched `main.dol` of the US version (`ST7E01`) from Fortune Street 2. It is useful for checking addresses, but it is not an original file.
 
 ## Open points
@@ -114,6 +114,7 @@ See the comments in each script. All run with plain Python unless noted.
 - `tools/test_balloon_sphere.py <main.dol>`: unicorn test of `Game::Balloon::procMove` in mode 1 (warp balloon on the Earth board's sphere) and mode 2; emulates `psq_l`, `psq_st`, `ps_add`, `ps_sub`, `ps_muls0` and replaces `PSVECMag`, `PSMTXIdentity`, `Atan2FIdx`, `MTX34RotXYZFIdx` in Python. The model's `SetPos`/`SetRot` (vtable +0x20/+0x28) are stubs that record the values.
 - `Util::CalcTilePostureOnCylinder` (balloon in both looping modes, overview camera) has N = 16 built in (angle π z / 80) and ignores `horizontalPadding`: on a mode 2 board with other values the balloon would not follow the squares either. Not changed.
 - `tools/test_looping_sphere.py <main.dol>`: unicorn test of `CalcTilePos` in mode 1. It emulates the paired-single instructions of that function (`psq_l`, `psq_st`, `ps_muls0`) in a code hook.
+- `testiso.bat`: builds `Samples.zip`, extracts the original ISO, saves with `csmm save --modpack <modlist.txt> --descCfg <mapList.yaml>` (the CLI reads the map list in the same format as Quick Setup) and packs `test.iso`. Paths at the top are for this machine.
 - `tools/test_diagonal_input.py <main.dol>`: unicorn test of `DiagonalInput`: key sequences frame by frame against `procVirtualKey`/`procNoneVirtualKey` of the walking window.
 - Walking input: `GameInputHuman::getInputProc` collects the keys into bits (data +0x10): pressed up/down/left/right 0x1/2/4/8, A 0x10, B 0x20, plus 0x40, minus 0x80, 1 0x100, 2 0x200; the same order from 0x400 for held and 0x100000 for repeat; swing 0x40000000. While walking only the held directions, B (step back) and minus are used; A, plus, 1 and 2 are free in the original (`DiagonalInput` uses A, 1 and 2). Without any key, `procNoneVirtualKey` is called instead of `procVirtualKey` (also while the AI thinks).
 - Button help: `Game::ButtonHelpUI` (GameProgress+0x3A0) holds one message ID per button at +0x234 (-1: not shown); buttons 0-5 are 1, 2, plus, minus, A, B (`ChangeBtn`/`UnRequestBtn`). `Synthes` (0x8017FFF4, every frame) shows them from left to right. `ui_game_002_scene.brlyt` has six positions, but `n_03`-`n_05` lie on `n_00`, so only three entries are usable.

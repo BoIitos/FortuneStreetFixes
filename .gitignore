@@ -1,3 +1,6 @@
 
 output/
 samples/Earth/background/build/
+__pycache__/
+
+testiso.bat

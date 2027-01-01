@@ -3,9 +3,9 @@
     {
         "name":"Sample maps",
         "description":"Sample maps for testing FortuneStreetFixes",
-        "version":"0.4",
+        "version":"1.0",
         "entity":"modpack",
         "type":"primary",
-        "last_updated":"2026/11/11"
+        "last_updated":"2027/01/01"
     }
 }
